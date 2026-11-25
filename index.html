@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JAviS 2027 · Jacob &amp; Mavis · 02 January 2027 · Osu, Accra</title>
+<meta name="description" content="Jacob Leonard Ago &amp; Mavis Sersuwa Ntsiful — Holy Matrimony, Saturday 02 January 2027, 9:00 AM at St. James Catholic Church, Adzotse St., Osu, Accra." />
+<meta name="theme-color" content="#3b1d66" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23321657'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23f6c4d6'%3EJM%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="locked">
+
+<!-- CARD OPENING GATE (3D Wax-Sealed Envelope) -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="Wedding Invitation">
+  <div class="gate__ambient" aria-hidden="true"></div>
+  <div class="gate__stage">
+    <p class="gate__kicker">Holy Matrimony · Osu, Accra</p>
+    <div class="envelope" id="envelope">
+      <div class="envelope__back" aria-hidden="true"></div>
+
+      <!-- Inner invitation card that glides out as the flap opens -->
+      <div class="envelope__card" aria-hidden="true">
+        <div class="envelope__card-inner">
+          <span class="envelope__card-eyebrow">You are invited</span>
+          <span class="envelope__card-names">Jacob &amp; Mavis</span>
+          <span class="envelope__card-date">02 · 01 · 2027</span>
+        </div>
+      </div>
+
+      <!-- Front pocket -->
+      <div class="envelope__pocket" aria-hidden="true">
+        <div class="envelope__pocket-frame">
+          <span class="envelope__monogram">J &amp; M</span>
+          <span class="envelope__meta">JAviS 2027 · #JM</span>
+        </div>
+      </div>
+
+      <!-- Top 3D flap -->
+      <div class="envelope__flap" id="envelopeFlap" aria-hidden="true">
+        <div class="envelope__flap-face"></div>
+        <div class="envelope__flap-lining"></div>
+      </div>
+
+      <!-- Tactile Wax Seal -->
+      <button
+        type="button"
+        id="openGateBtn"
+        class="wax-seal"
+        aria-label="Open wedding invitation for Jacob and Mavis"
+      >
+        <svg viewBox="0 0 120 120" class="wax-seal__svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#7c42bd" />
+              <stop offset="48%" stop-color="#4e2082" />
+              <stop offset="100%" stop-color="#2a0e4d" />
+            </radialGradient>
+            <radialGradient id="waxRim" cx="30%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#9b67d6" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#1e0838" stop-opacity="0.9" />
+            </radialGradient>
+          </defs>
+          <!-- Organic wax blob -->
+          <path
+            d="M60 6 C73 5, 86 11, 95 19 C105 28, 113 39, 114 53 C115 67, 110 81, 102 92 C93 103, 79 112, 64 114 C49 115, 34 111, 23 101 C12 91, 6 76, 6 61 C6 46, 12 31, 22 21 C32 11, 46 7, 60 6 Z"
+            fill="url(#waxGrad)"
+            stroke="url(#waxRim)"
+            stroke-width="2"
+          />
+          <!-- Inner debossed ring -->
+          <circle cx="60" cy="60" r="39" fill="none" stroke="rgba(246,196,214,0.38)" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="35" fill="none" stroke="rgba(25,8,48,0.45)" stroke-width="1.2" />
+          <!-- Specular sheen -->
+          <ellipse cx="43" cy="36" rx="14" ry="7" transform="rotate(-24 43 36)" fill="rgba(255,255,255,0.16)" />
+          <!-- Monogram -->
+          <text
+            x="60"
+            y="67"
+            text-anchor="middle"
+            class="wax-seal__text"
+          >JM</text>
+        </svg>
+      </button>
+    </div>
+
+    <p class="gate__prompt" id="gatePrompt">Tap seal or swipe up to open</p>
+  </div>
+</div>
+
+<main id="mainContent">
+
+<!-- NAMES & DATE -->
+<section class="hero" id="top" aria-label="Jacob &amp; Mavis">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="petal-rain" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span>
+  </div>
+  <div class="wrap">
+    <div class="hero__art h-anim" style="--d: 0.15s">
+      <img
+        src="./couple-illustration.jpg"
+        alt="Illustrated portrait of Jacob and Mavis under a floral arch"
+        class="hero__couple-img"
+      />
+    </div>
+    <p class="eyebrow eyebrow--light h-anim" style="--d: 0.15s">Together with their families</p>
+    <h1 class="names h-anim" style="--d: 0.35s">
+      <span>Jacob</span>
+      <span class="amp">&amp;</span>
+      <span>Mavis</span>
+    </h1>
+    <p class="fullnames h-anim" style="--d: 0.55s">Jacob Leonard Ago <span>·</span> Mavis Sersuwa Ntsiful</p>
+    <p class="brand h-anim" style="--d: 0.72s">JAviS 2027 <span>#JM</span></p>
+    <dl class="facts h-anim" style="--d: 0.9s">
+      <div><dt>The day</dt><dd>Saturday, 02 January 2027</dd></div>
+      <div><dt>Time</dt><dd>9:00 AM</dd></div>
+      <div><dt>Where</dt><dd>St. James Catholic Church, Osu</dd></div>
+    </dl>
+    <div class="hero__actions h-anim" style="--d: 1.08s">
+      <a class="pill-btn pill-btn--light" href="#rsvp">Confirm Attendance</a>
+      <a class="pill-btn pill-btn--ghost-light" href="#details">Ceremony Details</a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown" aria-labelledby="countdown-h">
+  <div class="wrap">
+    <p class="eyebrow">Save the date</p>
+    <h2 id="countdown-h">To the <em>big day</em></h2>
+    <p class="countdown__line" id="countdownText" aria-live="polite">Counting down to 02 January 2027…</p>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="invite" id="inviteSection" aria-label="Invitation">
+  <div class="invite__garden" id="inviteGarden" aria-hidden="true"></div>
+
+  <div class="invite__stage">
+    <div class="card">
+
+      <p class="eyebrow">You are cordially invited</p>
+      <p class="card__lead">Together with their families,</p>
+      <p class="card__name">Jacob Leonard Ago</p>
+      <p class="card__and">and</p>
+      <p class="card__name">Mavis Sersuwa Ntsiful</p>
+      <p class="card__lead">request the honour of your presence at their Holy Matrimony</p>
+      <div class="card__when">
+        <div><b>Saturday</b><span>02 January 2027</span></div>
+        <div><b>9:00 AM</b><span>St. James Catholic Church</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTURE -->
+<section class="verse" aria-label="Scripture">
+  <div class="wrap">
+    <blockquote>
+      <p>“And above all these put on love, which binds us together in perfect harmony.”</p>
+      <cite>Colossians 3:14</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- WHEN & WHERE -->
+<section class="details" id="details" aria-labelledby="details-h">
+  <div class="wrap">
+    <p class="eyebrow">The wedding</p>
+    <h2 id="details-h">When &amp; <em>where</em></h2>
+    <div class="grid2">
+      <article class="info">
+        <h3>The ceremony</h3>
+        <dl>
+          <div><dt>Date</dt><dd>Saturday, 02 January 2027</dd></div>
+          <div><dt>Time</dt><dd>9:00 AM</dd></div>
+          <div><dt>Church</dt><dd>St. James Catholic Church</dd></div>
+          <div><dt>Address</dt><dd>Adzotse St., Osu, Accra</dd></div>
+        </dl>
+      </article>
+      <article class="info">
+        <h3>The reception</h3>
+        <dl>
+          <div><dt>Date</dt><dd>Saturday, 02 January 2027</dd></div>
+          <div><dt>Time</dt><dd>After the ceremony</dd></div>
+          <div><dt>Venue</dt><dd>To be announced</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="details__actions">
+      <a
+        class="pill-btn pill-btn--primary"
+        href="https://www.google.com/maps/search/?api=1&amp;query=St.+James+Catholic+Church+Adzotse+St+Osu+Accra"
+        target="_blank"
+        rel="noopener"
+      >Open in Maps</a>
+      <button type="button" class="pill-btn pill-btn--ghost" id="addToCalendarBtn">Add to Calendar</button>
+    </div>
+
+    <figure class="map">
+      <iframe
+        title="Map showing St. James Catholic Church, Adzotse St., Osu, Accra"
+        src="https://www.google.com/maps?q=St.+James+Catholic+Church,+Adzotse+St,+Osu,+Accra&amp;z=16&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+      <figcaption>St. James Catholic Church · Adzotse St., Osu, Accra</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- COLOURS -->
+<section class="colours" aria-labelledby="colours-h">
+  <div class="wrap">
+    <p class="eyebrow">Colours of the day</p>
+    <h2 id="colours-h">Our <em>wedding colours</em></h2>
+    <p class="lead">If you would like to dress in our colours, choose any of the three.</p>
+    <ul class="swatches">
+      <li>
+        <span class="swatch-card swatch-card--royal" aria-hidden="true"></span>
+        <b>Royal purple</b>
+      </li>
+      <li>
+        <span class="swatch-card swatch-card--lilac" aria-hidden="true"></span>
+        <b>Lilac</b>
+      </li>
+      <li>
+        <span class="swatch-card swatch-card--pink" aria-hidden="true"></span>
+        <b>Baby pink</b>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp" id="rsvp" aria-labelledby="rsvp-h">
+  <div class="wrap">
+    <p class="eyebrow">RSVP</p>
+    <h2 id="rsvp-h">Kindly <em>let us know</em></h2>
+    <p class="lead">Please call any of our team to confirm you will be there.</p>
+    <ul class="team">
+      <li>
+        <b>Danny</b>
+        <a href="tel:+233544094125">054 409 4125</a>
+        <button type="button" class="copy-btn" data-copy="054 409 4125">Copy number</button>
+      </li>
+      <li>
+        <b>Becky</b>
+        <a href="tel:+233540983825">054 098 3825</a>
+        <button type="button" class="copy-btn" data-copy="054 098 3825">Copy number</button>
+      </li>
+      <li>
+        <b>Ascor</b>
+        <a href="tel:+233243343596">024 334 3596</a>
+        <button type="button" class="copy-btn" data-copy="024 334 3596">Copy number</button>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <p class="foot__names">Jacob &amp; Mavis</p>
+    <p class="foot__brand">JAviS 2027 · #JM</p>
+    <p class="foot__line">Saturday, 02 January 2027 · St. James Catholic Church · Adzotse St., Osu, Accra</p>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
