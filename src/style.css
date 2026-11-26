@@ -600,16 +600,43 @@ body.revealed .h-anim {
   color: var(--muted);
 }
 
-/* ---------- scripture ---------- */
-.verse { background: var(--pink-soft); padding: 132px 0; text-align: center; }
-.verse blockquote { max-width: 760px; margin: 0 auto; }
-.verse p {
-  font: italic 300 clamp(1.6rem, 3.6vw, 2.45rem)/1.45 var(--serif);
+/* ---------- scripture & couple portrait ---------- */
+.verse { background: var(--pink-soft); padding: 132px 0; }
+.verse__layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  align-items: center;
+  gap: 56px;
+}
+.verse__photo { margin: 0; text-align: center; }
+.verse__frame {
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 180px 180px 18px 18px;
+  box-shadow: var(--e2);
+}
+.verse__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 170px 170px 12px 12px;
+}
+.verse__photo figcaption {
+  margin-top: 14px;
+  font: italic 400 1.05rem/1.4 var(--serif);
+  color: var(--muted);
+}
+.verse blockquote { max-width: 560px; text-align: left; }
+.verse__quote {
+  font: italic 300 clamp(1.6rem, 3.4vw, 2.35rem)/1.45 var(--serif);
   color: var(--royal-deep);
 }
 .verse cite {
   display: block;
-  margin-top: 18px;
+  margin-top: 20px;
   font: 500 0.72rem/1.6 var(--sans);
   font-style: normal;
   letter-spacing: .3em;
@@ -777,6 +804,9 @@ body.revealed .h-anim {
 /* ---------- tablet ---------- */
 @media (max-width: 860px) {
   .grid2 { grid-template-columns: 1fr; }
+  .verse__layout { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .verse__photo { max-width: 300px; margin: 0 auto; }
+  .verse blockquote { margin: 0 auto; text-align: center; }
   .hero { padding: 108px 0 88px; }
   .info { padding: 26px 20px 28px; }
 }

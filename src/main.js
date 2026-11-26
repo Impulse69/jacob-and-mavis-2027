@@ -231,7 +231,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   const groups = [
     ".countdown .wrap > *",
     ".invite .card",
-    ".verse blockquote",
+    ".verse .verse__photo, .verse blockquote",
     ".details .wrap > .eyebrow, .details h2, .details .info, .details .details__actions, .details .map",
     ".colours .wrap > *:not(.swatches), .colours .swatches li",
     ".rsvp .wrap > *:not(.team), .rsvp .team li",
