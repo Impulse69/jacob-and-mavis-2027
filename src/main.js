@@ -274,3 +274,34 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     updateParallax();
   }
 }
+
+
+/* Background music: starts on the first tap, with a mute button */
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicToggle");
+  if (!audio || !btn) return;
+
+  audio.volume = 0.5;
+  const events = ["click", "touchend", "keydown"];
+
+  function tryStart() {
+    audio.play().then(() => {
+      events.forEach((e) => document.removeEventListener(e, tryStart));
+    }).catch(() => {});
+  }
+  events.forEach((e) => document.addEventListener(e, tryStart));
+
+  audio.addEventListener("play", () => {
+    btn.hidden = false;
+    btn.classList.remove("is-muted");
+    btn.setAttribute("aria-label", "Mute music");
+  });
+  audio.addEventListener("pause", () => {
+    btn.classList.add("is-muted");
+    btn.setAttribute("aria-label", "Play music");
+  });
+  btn.addEventListener("click", () => {
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+})();
