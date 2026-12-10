@@ -287,10 +287,10 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 
   function tryStart() {
     audio.play().then(() => {
-      events.forEach((e) => document.removeEventListener(e, tryStart));
+      events.forEach((e) => document.removeEventListener(e, tryStart , true));
     }).catch(() => {});
   }
-  events.forEach((e) => document.addEventListener(e, tryStart));
+  events.forEach((e) => document.addEventListener(e, tryStart , true));
 
   audio.addEventListener("play", () => {
     btn.hidden = false;
