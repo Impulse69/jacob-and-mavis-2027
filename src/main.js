@@ -134,7 +134,7 @@ if (addToCalBtn) {
       "DTSTART:20270102T090000Z",
       "DTEND:20270102T140000Z",
       "SUMMARY:Jacob & Mavis — Holy Matrimony (JaVis 2027)",
-      "DESCRIPTION:Holy Matrimony of Jacob Leonard Ago & Mavis Sersuwa Ntsiful. #JMForever#JMForeverForever",
+      "DESCRIPTION:Holy Matrimony of Jacob Leonard Ago & Mavis Sersuwa Ntsiful.#JMForever",
       "LOCATION:St. James Catholic Church, Adzotse St., Osu, Accra",
       "END:VEVENT",
       "END:VCALENDAR",
