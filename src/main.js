@@ -127,14 +127,14 @@ if (addToCalBtn) {
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//JAviS 2027//Jacob and Mavis//EN",
+      "PRODID:-//JaVis 2027//Jacob and Mavis//EN",
       "BEGIN:VEVENT",
       "UID:javis-2027-jacob-mavis@accra",
       "DTSTAMP:20260101T000000Z",
       "DTSTART:20270102T090000Z",
       "DTEND:20270102T140000Z",
-      "SUMMARY:Jacob & Mavis — Holy Matrimony (JAviS 2027)",
-      "DESCRIPTION:Holy Matrimony of Jacob Leonard Ago & Mavis Sersuwa Ntsiful. #JM",
+      "SUMMARY:Jacob & Mavis — Holy Matrimony (JaVis 2027)",
+      "DESCRIPTION:Holy Matrimony of Jacob Leonard Ago & Mavis Sersuwa Ntsiful.#JMForever",
       "LOCATION:St. James Catholic Church, Adzotse St., Osu, Accra",
       "END:VEVENT",
       "END:VCALENDAR",
@@ -274,3 +274,34 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     updateParallax();
   }
 }
+
+
+/* Background music: starts on the first tap, with a mute button */
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicToggle");
+  if (!audio || !btn) return;
+
+  audio.volume = 0.5;
+  const events = ["click", "touchend", "keydown"];
+
+  function tryStart() {
+    audio.play().then(() => {
+      events.forEach((e) => document.removeEventListener(e, tryStart , true));
+    }).catch(() => {});
+  }
+  events.forEach((e) => document.addEventListener(e, tryStart , true));
+
+  audio.addEventListener("play", () => {
+    btn.hidden = false;
+    btn.classList.remove("is-muted");
+    btn.setAttribute("aria-label", "Mute music");
+  });
+  audio.addEventListener("pause", () => {
+    btn.classList.add("is-muted");
+    btn.setAttribute("aria-label", "Play music");
+  });
+  btn.addEventListener("click", () => {
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+})();
