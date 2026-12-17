@@ -905,3 +905,9 @@ body.revealed .h-anim {
   .gallery__grid { columns: 3; column-gap: 1rem; }
   .gallery__grid img { margin-bottom: 1rem; }
 }
+
+/* Invitation section: no flower artwork, soft background instead */
+.invite__garden { display: none; }
+.invite {
+  background: linear-gradient(180deg, var(--lilac-soft), var(--pink-soft));
+}
