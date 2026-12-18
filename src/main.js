@@ -29,8 +29,11 @@ function finishGateReveal() {
 }
 
 function openEnvelopeGate() {
-  if (gateOpened || !gate) return;
+    if (gateOpened || !gate) return;
   gateOpened = true;
+
+  const bgAudio = document.getElementById("bgMusic");
+  if (bgAudio) bgAudio.play().catch(() => {});
 
   if (reduceMotion) {
     finishGateReveal();
@@ -55,10 +58,15 @@ if (gate && openGateBtn && envelope) {
   let dragging = false;
   let maxPull = 0;
 
+     let startX = 0;
+  let downOnSeal = false;
+
   const onPointerDown = (e) => {
     if (gateOpened) return;
     dragging = true;
+    startX = e.clientX;
     startY = e.clientY;
+    downOnSeal = openGateBtn.contains(e.target);
     maxPull = 0;
     envelope.classList.add("is-dragging");
   };
@@ -77,9 +85,14 @@ if (gate && openGateBtn && envelope) {
     }
   };
 
-  const onPointerUp = () => {
+     const onPointerUp = (e) => {
     if (!dragging || gateOpened) return;
     dragging = false;
+    const moved = Math.hypot(e.clientX - startX, e.clientY - startY);
+    if (e.type === "pointerup" && downOnSeal && moved < 12) {
+      openEnvelopeGate();
+      return;
+    }
     envelope.classList.remove("is-dragging");
     envelope.style.removeProperty("--flap-deg");
     envelope.style.removeProperty("--seal-y");
