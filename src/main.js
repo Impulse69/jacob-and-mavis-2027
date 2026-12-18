@@ -318,3 +318,19 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     if (audio.paused) audio.play(); else audio.pause();
   });
 })();
+
+/* Gallery: tap a photo to view it large */
+(function () {
+  const grid = document.querySelector(".gallery__grid");
+  const box = document.getElementById("lightbox");
+  const big = document.getElementById("lightboxImg");
+  if (!grid || !box || !big) return;
+  grid.addEventListener("click", (e) => {
+    const img = e.target.closest("img");
+    if (!img) return;
+    big.src = img.src;
+    big.alt = img.alt;
+    box.showModal();
+  });
+  box.addEventListener("click", () => box.close());
+})();
