@@ -373,3 +373,4 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   }, { passive: true });
 })();
+

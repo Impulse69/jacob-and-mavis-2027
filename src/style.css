@@ -960,3 +960,6 @@ body.revealed .h-anim {
 }
 .lightbox__prev { left: 0.6rem; }
 .lightbox__next { right: 0.6rem; }
+
+.share { padding: 4rem 0; text-align: center; }
+.share .pill-btn { display: inline-block; margin-top: 1.2rem; }
