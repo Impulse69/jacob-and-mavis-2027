@@ -319,18 +319,57 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   });
 })();
 
-/* Gallery: tap a photo to view it large */
+ /* Gallery: tap a photo to view it large, swipe or use the arrows to move between photos */
 (function () {
   const grid = document.querySelector(".gallery__grid");
   const box = document.getElementById("lightbox");
   const big = document.getElementById("lightboxImg");
   if (!grid || !box || !big) return;
+
+  const photos = Array.from(grid.querySelectorAll("img"));
+  const closeBtn = box.querySelector(".lightbox__close");
+  const prevBtn = box.querySelector(".lightbox__prev");
+  const nextBtn = box.querySelector(".lightbox__next");
+  let current = 0;
+
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    big.src = photos[current].src;
+    big.alt = photos[current].alt;
+  }
+  function step(d) {
+    show(current + d);
+  }
+
   grid.addEventListener("click", (e) => {
     const img = e.target.closest("img");
     if (!img) return;
-    big.src = img.src;
-    big.alt = img.alt;
+    show(photos.indexOf(img));
     box.showModal();
   });
-  box.addEventListener("click", () => box.close());
+
+  closeBtn.addEventListener("click", () => box.close());
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+  box.addEventListener("click", (e) => {
+    if (e.target === box) box.close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!box.open) return;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  let startX = 0;
+  let startY = 0;
+  box.addEventListener("touchstart", (e) => {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 })();

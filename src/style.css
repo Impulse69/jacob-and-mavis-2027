@@ -942,3 +942,21 @@ body.revealed .h-anim {
   line-height: 1;
   cursor: pointer;
 }
+
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--royal);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.9;
+}
+.lightbox__prev { left: 0.6rem; }
+.lightbox__next { right: 0.6rem; }
