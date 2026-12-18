@@ -963,3 +963,4 @@ body.revealed .h-anim {
 
 .share { padding: 4rem 0; text-align: center; }
 .share .pill-btn { display: inline-block; margin-top: 1.2rem; }
+.share[hidden] { display: none; }

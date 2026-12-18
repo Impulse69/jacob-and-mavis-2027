@@ -373,3 +373,18 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   }, { passive: true });
 })();
+
+/* Photo-sharing section: appears from 02 January 2027 (Accra time, GMT).
+   Add ?showshare to the address to preview it earlier. */
+(function () {
+  const share = document.getElementById("share");
+  if (!share) return;
+  const opensAt = Date.parse("2027-01-02T00:00:00Z");
+  const preview = window.location.search.includes("showshare");
+
+  function check() {
+    if (preview || Date.now() >= opensAt) share.hidden = false;
+  }
+  check();
+  window.setInterval(check, 60000);
+})();
